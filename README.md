@@ -1,5 +1,11 @@
 # Agentic Workflow Platform
 
+**[Try the Live Demo](https://keith-agentic-workflow-platform.streamlit.app/)**
+
+The public demo is a mock-mode AI workflow orchestration platform. It runs simulated business actions
+(notifications, escalations, access grants and exception routing are recorded, never sent) and requires
+no API credentials.
+
 A governed workflow console for synthetic business processes. An agent proposes a plan of typed tool
 calls. A deterministic engine validates each call, pauses sensitive actions for human approval,
 executes with bounded retries and idempotent side effects, and records every transition in an
