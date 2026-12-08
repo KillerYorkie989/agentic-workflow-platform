@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, format and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --frozen --group dev
+      - name: Ruff format check
+        run: uv run ruff format --check .
+      - name: Ruff lint
+        run: uv run ruff check .
+      - name: Pytest
+        run: uv run pytest
+      - name: Offline demonstrations
+        run: uv run python -m agentic_workflow_platform.demos
+
+  docker-smoke:
+    name: Docker smoke test
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build image
+        run: docker build -t awp-smoke .
+      - name: Start container
+        run: docker run -d --name awp-smoke -p 8501:8501 awp-smoke
+      - name: Wait for health endpoint
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8501/_stcore/health; then
+              echo "healthy after ${attempt} attempts"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs awp-smoke
+          exit 1
+      - name: Confirm non-root execution
+        run: |
+          user="$(docker exec awp-smoke id -u)"
+          echo "container uid: ${user}"
+          test "${user}" != "0"
+      - name: Stop container
+        if: always()
+        run: docker rm -f awp-smoke || true
