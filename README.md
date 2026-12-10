@@ -156,8 +156,8 @@ the reason.
 ## Deployment
 
 **Streamlit Community Cloud.** Point the app at `streamlit_app.py` and use `requirements.txt`. The
-default configuration is mock-only and needs no secrets. This repository does not include a public
-demo URL.
+default configuration is mock-only and needs no secrets. The public demo is at
+https://keith-agentic-workflow-platform.streamlit.app/ (mock mode).
 
 **Docker.** The image runs as a non-root user, exposes port 8501, and has a health check on
 `/_stcore/health`.
