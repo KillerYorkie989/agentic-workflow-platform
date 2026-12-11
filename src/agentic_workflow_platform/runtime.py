@@ -52,8 +52,8 @@ def session_database_path(settings: Settings, session_id: str) -> Path:
 def open_runtime(settings: Settings, session_id: str, env: Mapping[str, str] | None = None) -> Runtime:
     """Open the session's database, recover interrupted work, and select the planner.
 
-    If the OpenAI planner is requested but unavailable, the runtime falls back to the mock planner
-    and reports the reason. The public default therefore never makes paid requests.
+    If the OpenAI or Anthropic planner is requested but unavailable, the runtime falls back to the
+    mock planner and reports the reason. The public default therefore never makes paid requests.
     """
     effective_session = LOCAL_SESSION if settings.mode == "local" else session_id
     store = Store(session_database_path(settings, session_id))
