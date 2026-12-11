@@ -19,9 +19,9 @@ audit trail that can be exported as JSON.
 
 ## Highlights
 
-- **Governed planning.** A deterministic offline planner is the default. Optional planners for
-  Claude (Anthropic Messages API tool use, forced tool choice) and OpenAI (strict function tools)
-  are available. The OpenAI planner uses strict function tools, `store=False`, a timeout, and bounded retries. Every proposed tool and
+- **Governed planning.** A deterministic offline planner is the default. Two optional planners are
+  available: Claude (Anthropic Messages API tool use with forced tool choice) and OpenAI (strict
+  function tools, `store=False`). Both use a timeout and bounded retries. Every proposed tool and
   argument is validated before anything is persisted.
 - **Explicit state machines.** Workflow and step transitions are validated against tables. Invalid
   transitions raise errors and are never written.
