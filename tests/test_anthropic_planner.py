@@ -3,7 +3,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 import anthropic
-import httpx
+import httpx2
 import pytest
 
 from agentic_workflow_platform.config import Budgets, load_settings
@@ -18,7 +18,7 @@ REQUEST = PlanRequest(template_id="customer_support", request_text="Resolve TKT-
 
 
 def _request():
-    return httpx.Request("POST", "https://api.example.test/v1/messages")
+    return httpx2.Request("POST", "https://api.example.test/v1/messages")
 
 
 class FakeMessages:
@@ -168,7 +168,7 @@ def test_malformed_anthropic_responses_are_safe_errors(response):
 
 
 def test_anthropic_error_message_does_not_leak_secrets():
-    response = httpx.Response(401, request=_request())
+    response = httpx2.Response(401, request=_request())
     error = anthropic.AuthenticationError(
         message="invalid x-api-key sk-ant-SECRETVALUE123", response=response, body=None
     )
