@@ -94,6 +94,20 @@ class ToolRegistry:
             )
         return tools
 
+    def anthropic_tools(self) -> list[dict[str, Any]]:
+        """Tool definitions for Anthropic Messages API tool use.
+
+        The full Pydantic JSON schema is sent. Arguments are still validated locally before use.
+        """
+        return [
+            {
+                "name": name,
+                "description": self._specs[name].description,
+                "input_schema": self._specs[name].args_model.model_json_schema(),
+            }
+            for name in self.names()
+        ]
+
 
 _UNSUPPORTED_KEYS = {
     "pattern",

@@ -133,7 +133,7 @@ def render_header(rt: Runtime) -> None:
         unsafe_allow_html=True,
     )
     if rt.provider_note:
-        st.warning(f"OpenAI planner unavailable, using the offline mock planner. {rt.provider_note}")
+        st.warning(f"Configured planner unavailable, using the offline mock planner. {rt.provider_note}")
     st.caption(
         f"Mode: {settings_mode}. All business data is synthetic. Every external action is simulated. "
         "This is a demonstration, not a production security boundary."
